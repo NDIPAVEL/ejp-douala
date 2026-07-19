@@ -597,7 +597,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const modal = form.closest('.modal-overlay');
 
       if (name === 'contact') {
-        const CHURCH_WHATSAPP = '237679100614';
+        const CHURCH_WHATSAPP = '237678985240';
         const nom = form.querySelector('#contactName').value;
         const tel = form.querySelector('#contactPhone').value;
         const message = form.querySelector('#contactMessage').value;
