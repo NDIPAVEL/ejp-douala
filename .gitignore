@@ -1,0 +1,19 @@
+# Vidéos locales lourdes (~1 Go) — lecture via YouTube en production
+assets/videos/*.mp4
+
+# Brouillons et médias hors structure assets/ (racine du projet uniquement)
+/videos/
+/images/
+/tools/
+
+# Documentation interne (hors site public)
+RESOURCE site web ejp/
+
+# Fichiers temporaires
+gallery_chunk.txt
+
+# OS / éditeur
+.DS_Store
+Thumbs.db
+.vscode/
+.vercel

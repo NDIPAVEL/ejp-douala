@@ -1,0 +1,3 @@
+# Les MP4 locaux servent à la prévisualisation offline.
+# En production, les vidéos sont lues via YouTube (voir index.html).
+# Les fichiers *.mp4 sont exclus du déploiement via .gitignore et .vercelignore.

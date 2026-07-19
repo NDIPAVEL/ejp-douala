@@ -1,0 +1,6 @@
+RESOURCE site web ejp/
+/videos/
+/images/
+/tools/
+assets/videos/*.mp4
+gallery_chunk.txt
