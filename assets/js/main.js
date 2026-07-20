@@ -524,7 +524,7 @@ document.addEventListener('DOMContentLoaded', () => {
     { label: 'Nouvelle Route Cité', phone: '640096823' },
     { label: 'Commissariat 7e', phone: '656942526' },
     { label: 'Bonamoussadi — Santa Lucia', phone: '658095973' },
-    { label: 'Bonapriso', phone: '679100614' },
+    { label: 'Bonapriso', phone: '687023639' },
   ];
 
   const DEPT_CONTACTS = [
