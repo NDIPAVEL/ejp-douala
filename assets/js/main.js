@@ -524,7 +524,7 @@ document.addEventListener('DOMContentLoaded', () => {
     { label: 'Nouvelle Route Cité', phone: '640096823' },
     { label: 'Commissariat 7e', phone: '656942526' },
     { label: 'Bonamoussadi — Santa Lucia', phone: '658095973' },
-    { label: 'Bonapriso', phone: '679100614' },
+    { label: 'Bonapriso', phone: '687023639' },
   ];
 
   const DEPT_CONTACTS = [
@@ -1050,5 +1050,36 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---------- Current year in footer ---------- */
   const yearEl = document.getElementById('currentYear');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  /* ---------- Derniers cultes du dimanche (YouTube ICC TV Douala) ---------- */
+  const loadLatestSundayCultes = async () => {
+    const players = [...document.querySelectorAll('[data-culte-player]')];
+    const captions = [...document.querySelectorAll('[data-culte-caption]')];
+    if (!players.length) return;
+
+    try {
+      const response = await fetch('/api/latest-cultes');
+      if (!response.ok) return;
+
+      const data = await response.json();
+      const videos = Array.isArray(data?.videos) ? data.videos.slice(0, players.length) : [];
+      if (!videos.length) return;
+
+      videos.forEach((video, index) => {
+        const player = players[index];
+        if (!player || !video?.id) return;
+
+        player.src = `https://www.youtube-nocookie.com/embed/${video.id}`;
+        player.title = video.title || 'Culte de célébration EJP Douala';
+
+        const caption = captions[index];
+        if (caption && video.title) caption.textContent = video.title;
+      });
+    } catch {
+      // Conserve les lecteurs de secours déjà présents dans le HTML.
+    }
+  };
+
+  loadLatestSundayCultes();
 
 });
